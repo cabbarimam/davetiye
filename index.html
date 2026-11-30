@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baran & Kerime - Düğün Davetiyemiz</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle,#260c13 0%,#0a0305 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:#f4e8d1;padding:20px 15px;overflow-x:hidden}
+.music-btn{position:fixed;top:15px;right:15px;z-index:100;background:#6e1024;color:#f5d77f;border:1.5px solid #d4af37;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+.hint-text{margin-bottom:14px;font-size:.95rem;letter-spacing:2px;color:#f5d77f;text-transform:uppercase;animation:pulse 2s infinite;text-align:center}
+@keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+.scene{position:relative;width:100%;max-width:400px;margin-top:60px;display:flex;flex-direction:column;align-items:center}
+.flap{position:absolute;top:-80px;width:94%;height:105px;background:linear-gradient(180deg,#520818,#36040f);clip-path:polygon(50% 0%,0% 100%,100% 100%);z-index:0;border-top:2px solid #d4af37}
+.pocket{position:absolute;top:15px;width:96%;height:98%;background:linear-gradient(135deg,#690c21,#420513);border-radius:8px;box-shadow:0 25px 50px rgba(0,0,0,.95);z-index:0;border:1px solid rgba(212,175,55,.35)}
+.fl{position:absolute;pointer-events:none;z-index:4;font-size:2.4rem;filter:drop-shadow(0 5px 10px rgba(0,0,0,.8))}
+.fl1{top:-30px;left:-14px;transform:rotate(-25deg)}
+.fl2{top:-28px;right:-14px;transform:rotate(25deg)}
+.fl3{bottom:-16px;left:-14px;transform:rotate(15deg)}
+.fl4{bottom:-16px;right:-14px;transform:rotate(-15deg)}
+.card{position:relative;width:88%;height:600px;perspective:1800px;z-index:2;border-radius:4px;box-shadow:0 15px 40px rgba(0,0,0,.85)}
+.inside{position:absolute;inset:0;background:linear-gradient(180deg,#fffdf9,#f7eedc);color:#4a101d;border-radius:4px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border:2px solid #d4af37;z-index:1}
+.photo{width:100%;height:260px;border-radius:4px;border:2px solid #d4af37;overflow:hidden;background:#2b0710}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.names{font-family:'Great Vibes',cursive;font-size:2.7rem;color:#6b0f24;line-height:1;margin:6px 0 2px}
+.sub{font-size:.96rem;color:#4a252d;line-height:1.35;margin-bottom:5px}
+.box{width:100%;background:rgba(107,15,36,.06);border-top:1px solid rgba(212,175,55,.5);border-bottom:1px solid rgba(212,175,55,.5);padding:8px 6px;margin-bottom:6px}
+.row{font-size:1.05rem;font-weight:600;color:#5a0b1d;margin:2px 0}
+.lbl{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:1.5px;color:#8c6239;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:linear-gradient(135deg,#750e25,#4a0615);color:#f4e8d1;text-decoration:none;font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;letter-spacing:1.5px;padding:11px;border-radius:25px;border:1.5px solid #d4af37}
+.door{position:absolute;top:0;width:50%;height:100%;background:radial-gradient(circle,#8a142e,#520718);z-index:2;transition:transform 1.5s cubic-bezier(.4,0,.2,1);overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.5);cursor:pointer}
+.dl{left:0;transform-origin:left center;border-radius:4px 0 0 4px;border-right:1px solid rgba(212,175,55,.45)}
+.dr{right:0;transform-origin:right center;border-radius:0 4px 4px 0;border-left:1px solid rgba(212,175,55,.45)}
+.svg{position:absolute;top:0;width:200%;height:100%;pointer-events:none}
+.dl .svg{left:0}.dr .svg{right:0}
+.card.open .dl{transform:rotateY(-135deg)}
+.card.open .dr{transform:rotateY(135deg)}
+.seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fce295,#d4a331 55%,#8f6510);box-shadow:0 6px 20px rgba(0,0,0,.75),inset 0 2px 4px rgba(255,255,255,.7);z-index:3;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .5s,transform .4s;border:3px solid #bd8e24}
+.seal-in{width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(87,56,7,.65);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:1.3rem;color:#4a2f05}
+.card.open .seal{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.8)}
+.foot{margin-top:20px;text-align:center;z-index:10}
+.tbtn{background:rgba(82,7,24,.85);border:1px solid #d4af37;color:#f5d77f;padding:7px 18px;border-radius:20px;font-family:'Cormorant Garamond',serif;font-size:.95rem;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop><source src="https://catbox.moe" type="audio/mpeg"></audio>
+<button class="music-btn" id="mBtn" onclick="toggleM()">🔊</button>
+<div class="hint-text" id="hTxt">Davetiyeyi açmak için mühre dokunun</div>
+<div class="scene">
+<div class="flap"></div>
+<div class="pocket"></div>
+<div class="fl fl1">🌺</div><div class="fl fl2">🌹</div><div class="fl fl3">🌸</div><div class="fl fl4">🌺</div>
+<div class="card" id="invCard">
+<div class="inside">
+<div class="photo"><img src="https://ibb.co" alt="Baran ve Kerime"></div>
+<h1 class="names">Baran & Kerime</h1>
+<p class="sub">Bu mutlu günümüzde sizleri de aramızda görmekten onur duyarız.</p>
+<div class="box">
+<div class="row"><span class="lbl">TARİH & SAAT</span>24 Nisan 2027 • Saat 20:00</div>
+<div class="row" style="margin-top:5px"><span class="lbl">DÜĞÜN SALONU</span>Aşkı Yakut Düğün Salonu<div style="font-size:.88rem;font-weight:400;color:#5c2b35">Turgutlu / Manisa</div></div>
+</div>
+<a href="https://google.com" target="_blank" class="btn">📍 SALON KONUMUNU AÇ</a>
+</div>
+<div class="door dl" onclick="openInv()">
+<svg class="svg" viewBox="0 0 360 600" fill="none"><path d="M10 40 C60 80,120 60,150 130 C180 200,90 240,130 310 C170 380,60 440,110 530" stroke="#e5c158" stroke-width="2" opacity=".85"/><circle cx="95" cy="110" r="24" stroke="#e5c158" stroke-width="1.5" opacity=".75"/><circle cx="155" cy="275" r="20" stroke="#e5c158" stroke-width="1.5" opacity=".75"/><circle cx="95" cy="430" r="28" stroke="#e5c158" stroke-width="1.5" opacity=".75"/></svg>
+</div>
+<div class="door dr" onclick="openInv()">
+<svg class="svg" viewBox="0 0 360 600" fill="none"><path d="M350 560 C290 510,230 530,200 450 C170 370,260 320,220 240 C180 160,290 100,240 20" stroke="#e5c158" stroke-width="2" opacity=".85"/><circle cx="265" cy="480" r="26" stroke="#e5c158" stroke-width="1.5" opacity=".75"/><circle cx="215" cy="310" r="22" stroke="#e5c158" stroke-width="1.5" opacity=".75"/><circle cx="260" cy="150" r="25" stroke="#e5c158" stroke-width="1.5" opacity=".75"/></svg>
+</div>
+<div class="seal" onclick="openInv()"><div class="seal-in">B&K</div></div>
+</div>
+</div>
+<div class="foot"><button class="tbtn" id="cBtn" onclick="closeInv()">Zarfı Tekrar Kapat</button></div>
+<script>
+const c=document.getElementById('invCard'),h=document.getElementById('hTxt'),b=document.getElementById('cBtn'),m=document.getElementById('bgMusic'),mb=document.getElementById('mBtn');let p=false;
+function openInv(){c.classList.add('open');h.style.visibility='hidden';mb.style.display='flex';m.play().then(()=>{p=true;mb.textContent='🔊'}).catch(()=>{p=false;mb.textContent='🔇'});setTimeout(()=>{b.style.display='inline-block'},1000)}
+function closeInv(){c.classList.remove('open');b.style.display='none';setTimeout(()=>{h.style.visibility='visible'},800)}
+function toggleM(){if(p){m.pause();mb.textContent='🔇';p=false}else{m.play();mb.textContent='🔊';p=true}}
+</script>
+</body>
+</html>
